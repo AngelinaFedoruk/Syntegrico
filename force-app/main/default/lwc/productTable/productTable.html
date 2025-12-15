@@ -1,0 +1,77 @@
+<template>
+    <lightning-card title="Product Management">
+        <div class="container">
+
+            <div class="top-bar slds-grid slds-wrap slds-grid_align-spread">
+                <lightning-input label="Search by Name" value={searchKey} onchange={handleSearch}></lightning-input>
+                <lightning-input label="Records per page" type="number" min="1" value={recordsPerPage} onchange={handleRecordsPerPageChange}></lightning-input>
+            </div>
+
+            <div class="create-form-row slds-grid slds-grid_align-spread">
+                <lightning-input name="Name" label="Name" value={currentProduct.Name} onchange={handleInputChange}></lightning-input>
+                <lightning-input name="Amount__c" type="number" label="Amount" value={currentProduct.Amount__c} onchange={handleInputChange}></lightning-input>
+                <lightning-input name="Price__c" type="number" label="Price" step="0.01" value={currentProduct.Price__c} onchange={handleInputChange}></lightning-input>
+                <lightning-combobox name="ProductType__c" label="Product Type" value={currentProduct.ProductType__c} options={productTypeOptions} onchange={handleInputChange}></lightning-combobox>
+                <lightning-input name="ReleaseDate__c" type="date" label="Release Date" value={currentProduct.ReleaseDate__c} onchange={handleInputChange}></lightning-input>
+                <lightning-input name="Available__c" type="checkbox" label="Available" checked={currentProduct.Available__c} onchange={handleInputChange}></lightning-input>
+                <lightning-button label={actionLabel} variant="brand" onclick={handleAction}></lightning-button>
+                <template if:true={editingProductId}>
+                    <lightning-button label="Cancel" variant="neutral" onclick={handleCancelEdit}></lightning-button>
+                </template>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-m-top_medium">
+                <thead>
+                    <tr>
+                        <th data-field="Name" onclick={handleSort}>Name</th>
+                        <th data-field="Amount__c" onclick={handleSort}>Amount</th>
+                        <th data-field="Price__c" onclick={handleSort}>Price</th>
+                        <th data-field="ProductType__c" onclick={handleSort}>Type</th>
+                        <th data-field="ReleaseDate__c" onclick={handleSort}>Release</th>
+                        <th data-field="Available__c" onclick={handleSort}>Available</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={paginatedProducts} for:item="product">
+                        <tr key={product.Id}>
+                            <td>{product.Name}</td>
+                            <td>{product.Amount__c}</td>
+                            <td><lightning-formatted-number value={product.Price__c} format-style="currency"></lightning-formatted-number></td>
+                            <td>{product.ProductType__c}</td>
+                            <td><lightning-formatted-date-time value={product.ReleaseDate__c} year="numeric" month="2-digit" day="2-digit"></lightning-formatted-date-time></td>
+                            <td>{product.availableLabel}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <lightning-button
+                                        label="Edit"
+                                        data-id={product.Id}
+                                        onclick={handleEdit}>
+                                    </lightning-button>
+
+                                    <lightning-button
+                                        label="Delete"
+                                        variant="destructive"
+                                        data-id={product.Id}
+                                        onclick={handleDelete}>
+                                    </lightning-button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+
+            <div class="pagination slds-m-top_medium">
+                <lightning-button label="Previous" onclick={handlePrevPage} disabled={isPrevDisabled}></lightning-button>
+                <span>Page {currentPage} of {totalPages}</span>
+                <lightning-button label="Next" onclick={handleNextPage} disabled={isNextDisabled}></lightning-button>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

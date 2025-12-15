@@ -1,0 +1,63 @@
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.top-bar {
+    margin-bottom: 1rem;
+}
+.search-input {
+    max-width: 400px;
+    width: 100%;
+}
+.records-input {
+    max-width: 150px;
+    width: 100%;
+}
+
+
+.create-form-row,
+.edit-box {
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+.create-form-row lightning-input,
+.create-form-row lightning-combobox,
+.edit-box lightning-input,
+.edit-box lightning-combobox {
+    min-width: 150px;
+    flex: 1;
+}
+.create-form-row lightning-input[type="checkbox"],
+.edit-box lightning-input[type="checkbox"] {
+    flex: 0 0 auto;
+}
+.create-form-row lightning-button,
+.edit-box lightning-button {
+    flex: 0 0 auto;
+    height: 2.5rem;
+    margin-right: 15px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem; 
+}
+
+
+.slds-table {
+    margin-top: 1rem;
+    width: 100%;
+}
+.slds-table th {
+    cursor: pointer;
+}
+
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
